@@ -630,7 +630,7 @@ noise within a version.
 
 | Component     | Version |
 |:--------------|:--------|
-| R             | 4.6.2   |
+| R             | 4.6.1   |
 | rstan         | 2.32.7  |
 | tidyverse     | 2.0.0   |
 | tidybayes     | 3.0.7   |
