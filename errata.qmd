@@ -273,6 +273,35 @@ entries <- tribble(
   "Metrika 67: [[251--63]].",
   "Crossref, doi 10.1007/s00184-007-0131-x, gives the article's pages as 251 to 263. The corrected range keeps the reference list's own style.",
   "",
+  NA_character_,
+
+  # Entries 16 to 18 were added 2026-12-18, after the note was public, so they take the next
+  # free numbers. Entry 16 corrects one error in two places: passages joined by a blank line.
+  16, "bibliographic", "reference_audit", "brief",
+  "The Lax, Phillips, and Stollwerk reference prints the working paper's subtitle",
+  "p. 1314, refs; app. p. 52, refs",
+  "Lessons from [[a Recent List Experiment]].\n\nLessons from [[A Recent List Experiment]].",
+  "Lessons from [[a List Experiment]].\n\nLessons from [[a List Experiment]].",
+  "The article in *Public Opinion Quarterly* 80(2) is titled \"Are Survey Respondents Lying about Their Support for Same-Sex Marriage? Lessons from a List Experiment\" (doi 10.1093/poq/nfv056). \"Recent\" is in the title of the 2014 working paper. The first passage is in the article's reference list (p. 1314), and the second is in the appendix's (p. 52).",
+  "",
+  NA_character_,
+
+  17, "bibliographic", "reference_audit", "brief",
+  "Comşa is printed as Comça",
+  "app. p. 49, refs",
+  "[[Comça, Mircea]] and Camil Postelnicu. 2012.",
+  "[[Comşa, Mircea]] and Camil Postelnicu. 2012.",
+  "The article's first page (doi 10.1093/ijpor/eds019) names its authors as Mircea Comşa and Camil Postelnicu. The year 2012 is the date of online publication; the issue, 25(2), is dated 2013. The study label \"Comça and Postelnicu (2012)\" in the appendix's figure (p. 15) and table (p. 32) has the same misspelling, which is named here and not corrected.",
+  "",
+  NA_character_,
+
+  18, "bibliographic", "reference_audit", "brief",
+  "Hiroichi Kono is printed as Hiroichi Kon",
+  "app. p. 50, refs",
+  "Kamal Karunagoda and [[Hiroichi Kon.]] 2016.",
+  "Kamal Karunagoda and [[Hiroichi Kono.]] 2016.",
+  "The article's first page (doi 10.5713/ajas.15.0241) names its last author as Hiroichi Kono. The same author's name is printed correctly in the Randrianantoandro, Kono, and Kubota (2015) entry of the same list.",
+  "",
   NA_character_
 ) |>
   mutate(across(c(title, published, corrected, note, claim_ids, corrected_values),
@@ -350,27 +379,31 @@ stopifnot(all(cited_ids %in% gt_ids))
 
 # The prose below counts the entries in words, as the note has always done.
 n_entries_word <- c("one", "two", "three", "four", "five", "six", "seven", "eight", "nine",
-                    "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen")[nrow(entries)]
+                    "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen",
+                    "eighteen")[nrow(entries)]
+stopifnot(!is.na(n_entries_word))
 
 # The spine's markup, resolved for this document.
 bold <- function(x) str_replace_all(x, "\\[\\[(.*?)\\]\\]", "**\\1**")
 ```
 
-This note lists `r n_entries_word` corrections to "When to Worry about Sensitivity Bias: A Social Reference Theory and Evidence from 30 Years of List Experiments," published in the *American Political Science Review* 114(4), doi [10.1017/S0003055420000374](https://doi.org/10.1017/S0003055420000374): ten misstated numbers, one sentence that describes the estimates incorrectly as a result, two misprinted figure labels, and two page ranges in the reference list printed as a first page alone. **None of them changes a conclusion of the paper.** Ten are in the article's text, two are in its figures, two are in its reference list, and one, entry 7, is in its online appendix. Entries 1, 2, 3, 4, 5, 6, 7, 8, 9, and 11 restate a quantity the article also prints in Table 4, and in each case Table 4 is right and the sentence is not. The sentences that carry the paper's findings, and Table 4 itself, are unaffected.
+This note lists `r n_entries_word` corrections to "When to Worry about Sensitivity Bias: A Social Reference Theory and Evidence from 30 Years of List Experiments," published in the *American Political Science Review* 114(4), doi [10.1017/S0003055420000374](https://doi.org/10.1017/S0003055420000374): ten misstated numbers, one sentence that describes the estimates incorrectly as a result, two misprinted figure labels, two page ranges in the reference list printed as a first page alone, and three references with a wrong title or a misspelled name. **None of them changes a conclusion of the paper.** Ten are in the article's text, two are in its figures, two are in its reference list, and one, entry 7, is in its online appendix. Of the last three, entry 16 is in the reference lists of both the article and the appendix, and entries 17 and 18 are in the appendix's. Entries 1, 2, 3, 4, 5, 6, 7, 8, 9, and 11 restate a quantity the article also prints in Table 4, and in each case Table 4 is right and the sentence is not. The sentences that carry the paper's findings, and Table 4 itself, are unaffected.
 
 Every number in a corrected sentence below is computed from the deposited replication archive ([10.7910/DVN/YUXHZT](https://doi.org/10.7910/DVN/YUXHZT)) at the time this document is rendered, including the numbers that were not wrong. The code and output supporting each correction are at [github.com/active-maintenance-aec/blair_coppock_moor_2020](https://github.com/active-maintenance-aec/blair_coppock_moor_2020).
 
 **Bold marks the corrections, and only what is bold has changed.** Everything else in a corrected sentence reads exactly as the page prints it, figures included. A figure an entry does not correct is recomputed from the deposit like every other, then stated at the article's own precision, usually whole points; each one reproduces the published figure, and this document refuses to render if one does not. A corrected figure is stated to one decimal place, so a correction smaller than a point can be seen at all. Where the fuller value of an uncorrected figure matters it is given in the note beneath the entry.
 
-The first six entries are substantive: the number a reader would quote is wrong by more than a point, and the first two turn on a sign. Entries 6 to 10 differ from the article's own figure, in Table 4 or for entry 10 in Figure 2a, by less than a point, which is exactly why they need a decimal to be visible at all. Entries 12 and 13 are panel labels: a misspelling in Figure 3, and a panel of Figure 4 that names the wrong prediction. The last two were found by an audit that sends every printed reference entry whole to Crossref and checks the authoritative record back into it.
+The first six entries are substantive: the number a reader would quote is wrong by more than a point, and the first two turn on a sign. Entries 6 to 10 differ from the article's own figure, in Table 4 or for entry 10 in Figure 2a, by less than a point, which is exactly why they need a decimal to be visible at all. Entries 12 and 13 are panel labels: a misspelling in Figure 3, and a panel of Figure 4 that names the wrong prediction. Entries 14 and 15 were found by an audit that sends every printed reference entry whole to Crossref and checks the authoritative record back into it, and entries 16 to 18 by comparing the references with the cited works' own pages.
 
 ```{r render-entries, results="asis"}
 # A heading is only a heading when a blank line precedes it, so every emitted entry opens
 # with one.
 walk(seq_len(nrow(entries)), function(i) {
   e <- entries[i, ]
-  cat("\n\n## ", e$entry, ". ", e$title, "\n\n> ", bold(e$published),
-      "\n\nCorrected:\n\n> ", bold(e$corrected), "\n\n", e$note, "\n", sep = "")
+  # An entry that corrects two passages quotes each as a paragraph of one block quotation.
+  quoted <- function(x) str_replace_all(bold(x), "\n\n", "\n>\n> ")
+  cat("\n\n## ", e$entry, ". ", e$title, "\n\n> ", quoted(e$published),
+      "\n\nCorrected:\n\n> ", quoted(e$corrected), "\n\n", e$note, "\n", sep = "")
 })
 ```
 
